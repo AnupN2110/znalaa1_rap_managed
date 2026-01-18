@@ -1,0 +1,68 @@
+managed;
+strict ( 2 );
+
+define behavior for znalaa1_travel_r //alias <alias_name>
+implementation in class zcl_bp_nalaa1_travel_r unique
+persistent table /dmo/travel_m
+lock master
+authorization master ( instance )
+etag master Lastchangedat
+early numbering
+{
+  create ( authorization : global );
+  update;
+  delete;
+  field ( readonly ) TravelId;
+  field ( mandatory : create, mandatory : update ) AgencyId, CustomerId, BeginDate, EndDate, OverallStatus;
+  internal action calculate_price;
+  validation validate_agencyid on save { create; update; field AgencyId; }
+  determination caltotprice on modify { create; field BookingFee, CurrencyCode; }
+  association _booking { create; }
+  mapping for /dmo/travel_m
+    {
+      TravelId      = travel_id;
+      AgencyId      = agency_id;
+      CustomerId    = customer_id;
+      BeginDate     = begin_date;
+      EndDate       = end_date;
+      BookingFee    = booking_fee;
+      TotalPrice    = total_price;
+      CurrencyCode  = currency_code;
+      Description   = description;
+      OverallStatus = overall_status;
+      Createdby     = created_by;
+      Createdat     = created_at;
+      Lastchangedby = last_changed_by;
+      Lastchangedat = last_changed_at;
+    }
+
+}
+
+define behavior for znalaa1_booking_c //alias <alias_name>
+implementation in class zcl_bp_nalaa1_booking_c unique
+persistent table /dmo/booking_m
+lock dependent by _travel
+authorization dependent by _travel
+etag master Lastchangedat
+early numbering
+{
+  update;
+  delete;
+  field ( readonly ) TravelId, BookingId;
+  determination caltotprice on modify { create; field FlightPrice, CurrencyCode; }
+  association _travel;
+  mapping for /dmo/booking_m
+    {
+      TravelId      = travel_id;
+      BookingId     = booking_id;
+      BookingDate   = booking_date;
+      CustomerId    = customer_id;
+      CarrierId     = carrier_id;
+      ConnectionId  = connection_id;
+      FlightDate    = flight_date;
+      FlightPrice   = flight_price;
+      CurrencyCode  = currency_code;
+      BookingStatus = booking_status;
+      LastChangedAt = last_changed_at;
+    }
+}

@@ -1,0 +1,5 @@
+CLASS zcl_bp_nalaa1_booking_c DEFINITION PUBLIC ABSTRACT FINAL FOR BEHAVIOR OF znalaa1_travel_r.
+ENDCLASS.
+
+CLASS zcl_bp_nalaa1_booking_c IMPLEMENTATION.
+ENDCLASS.

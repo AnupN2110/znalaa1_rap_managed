@@ -1,0 +1,64 @@
+@Metadata.layer: #CORE
+@Search.searchable: true
+annotate entity ZNALAA1_TRAVEL_P with
+{
+
+  @UI.facet: [{ position: 10,
+                purpose: #STANDARD,
+                type: #IDENTIFICATION_REFERENCE,
+                label: 'TravelDetails' },
+
+               { position: 20,
+                 purpose: #STANDARD,
+                 type: #LINEITEM_REFERENCE,
+                 targetElement: '_booking'
+
+               } ]
+
+  @UI.lineItem: [{ position: 10 }]
+  @UI.identification: [{ position: 10 }]
+  @Search.defaultSearchElement: true
+  TravelId;
+  @UI.lineItem: [{ position: 20 }]
+  @UI.selectionField: [{position: 10  }]
+  @UI.identification: [{ position: 20 }]
+  @Search.defaultSearchElement: true
+  @Consumption.valueHelpDefinition: [{ entity.name: '/DMO/I_AGENCY', entity.element: 'AgencyID' }]
+  AgencyId;
+  //AgencyName;
+  @UI.lineItem: [{ position: 30 }]
+  @UI.identification: [{ position: 30 }]
+  @Consumption.valueHelpDefinition: [{ entity.name: '/DMO/I_Customer', entity.element: 'CustomerID' }]
+  CustomerId;
+  //CustomerName;
+  @UI.lineItem: [{ position: 40 }]
+  @UI.identification: [{ position: 40 }]
+  BeginDate;
+  @UI.lineItem: [{ position: 50 }]
+  @UI.identification: [{ position: 50 }]
+  EndDate;
+  @UI.lineItem: [{ position: 80 }]
+  @UI.identification: [{ position: 80 }]
+  BookingFee;
+  @UI.lineItem: [{ position: 60 }]
+  @UI.identification: [{ position: 60 }]
+  TotalPrice;
+  //CurrencyCode;
+  //Description;
+  @UI.lineItem: [{ position: 70 }]
+  @UI.identification: [{ position: 70 }]
+  @Consumption.valueHelpDefinition: [{ entity.name: '/DMO/I_Overall_Status_VH', entity.element: 'OverallStatus' }]
+  OverallStatus;
+  //Text;
+  //Createdby;
+  //Createdat;
+  //Lastchangedby;
+  //Lastchangedat;
+  /* Associations */
+  //_agency;
+  //_booking;
+  //_curr;
+  //_cust;
+  //_status;
+
+}

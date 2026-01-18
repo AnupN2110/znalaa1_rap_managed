@@ -1,0 +1,5 @@
+@EndUserText.label: 'Service request root entity'
+define service Znalaa1_travel_sr {
+  expose ZNALAA1_TRAVEL_P;
+  expose znalaa1_booking_p;
+}
