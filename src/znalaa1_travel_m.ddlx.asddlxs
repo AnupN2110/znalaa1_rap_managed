@@ -1,10 +1,10 @@
 @Metadata.layer: #CORE
 @Search.searchable: true
-@UI.selectionVariant: [{ qualifier: 'All', text: 'All'},
-                       { qualifier: 'O', text: 'Open',     filter: ' OverallStatus = "O" '},
-                       { qualifier: 'N', text: 'New',      filter: ' OverallStatus = "N" '},
-                       { qualifier: 'A', text: 'Accepted', filter: ' OverallStatus = "A" '},
-                       { qualifier: 'R', text: 'Rejected', filter: ' OverallStatus = "R" '}  ]
+@UI.selectionVariant: [{ qualifier: 'All',      text: 'All'},
+                       { qualifier: 'Open',     text: 'Open',     filter: 'OverallStatus eq "O"'},
+                       { qualifier: 'Rejected', text: 'Rejected', filter: 'OverallStatus eq "X"'},
+                       { qualifier: 'Accepted', text: 'Accepted', filter: 'OverallStatus eq "A"'},
+                       { qualifier: 'New',      text: 'New',      filter: 'OverallStatus eq "N"'}  ]
 annotate entity ZNALAA1_TRAVEL_P with
 {
 
